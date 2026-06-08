@@ -1,0 +1,70 @@
+.root { display: flex; flex-direction: column; gap: var(--sp-lg); }
+
+.backLink { font-size: 13px; color: var(--clr-text-2); text-decoration: none; }
+.backLink:hover { color: var(--clr-accent); opacity: 1; }
+
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-md); flex-wrap: wrap; }
+.pageTitle { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--clr-text); letter-spacing: -0.5px; }
+.pageSubtitle { font-size: 13px; color: var(--clr-text-2); margin-top: 4px; }
+
+.countRow { display: flex; gap: 12px; flex-wrap: wrap; }
+.countCard {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: 14px 24px;
+  display: flex; flex-direction: column; gap: 4px; min-width: 100px;
+}
+.countNum { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--clr-text); line-height: 1; }
+.countLabel { font-size: 11px; color: var(--clr-text-3); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.resultsList { display: flex; flex-direction: column; gap: 8px; }
+
+.resultRow {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--sp-md);
+  display: grid; grid-template-columns: 200px 1fr auto;
+  gap: var(--sp-md); align-items: center;
+  transition: border-color var(--t-fast);
+}
+.resultRow:hover { border-color: var(--clr-border-2); }
+
+.participantInfo { display: flex; flex-direction: column; gap: 4px; }
+.participantName { font-size: 15px; font-weight: 600; color: var(--clr-text); }
+.participantVehicle { font-size: 12px; color: var(--clr-text-2); }
+.participantClass {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--clr-accent); background: rgba(255,69,0,0.08);
+  border: 1px solid rgba(255,69,0,0.2); padding: 2px 8px; width: fit-content;
+}
+
+.resultFields {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;
+}
+
+.resultField { display: flex; flex-direction: column; gap: 4px; }
+.fieldLabel { font-size: 10px; color: var(--clr-text-3); text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
+.fieldInput, .fieldSelect {
+  background: var(--clr-bg-3); border: 1px solid var(--clr-border);
+  color: var(--clr-text); font-family: var(--font-body); font-size: 13px;
+  padding: 7px 10px; outline: none; border-radius: var(--radius-sm);
+  transition: border-color var(--t-fast); width: 100px; appearance: none;
+}
+.fieldInput:focus, .fieldSelect:focus { border-color: var(--clr-accent); }
+.fieldInput::placeholder { color: var(--clr-text-3); }
+.fieldSelect { width: 110px; cursor: pointer; }
+
+.resultActions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+
+.savedBadge {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 10px; border: 1px solid;
+  background: rgba(255,170,0,0.1); color: var(--clr-warning); border-color: rgba(255,170,0,0.3);
+}
+.savedBadge.published {
+  background: rgba(0,204,102,0.1); color: var(--clr-success); border-color: rgba(0,204,102,0.3);
+}
+
+@media (max-width: 900px) {
+  .resultRow { grid-template-columns: 1fr; }
+  .resultFields { gap: 8px; }
+  .fieldInput, .fieldSelect { width: 90px; }
+}

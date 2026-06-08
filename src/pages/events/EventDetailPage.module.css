@@ -1,0 +1,516 @@
+.root { display: flex; flex-direction: column; gap: var(--sp-lg); }
+
+.backLink {
+  font-size: 13px;
+  color: var(--clr-text-2);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--t-fast);
+}
+.backLink:hover { color: var(--clr-accent); opacity: 1; }
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+}
+
+.headerLeft { display: flex; flex-direction: column; gap: 10px; }
+
+.headerMeta { display: flex; align-items: center; gap: 10px; }
+
+.eventType {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+}
+
+.eventTitle {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--clr-text);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.eventLocation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--clr-text-2);
+}
+
+.manageActions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ─── STATS ───────────────────────────────────────────────────────────────── */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1px;
+  background: var(--clr-border);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.statCard {
+  background: var(--clr-bg-card);
+  padding: var(--sp-md) var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statNum {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 11px;
+  color: var(--clr-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── BODY ────────────────────────────────────────────────────────────────── */
+.body {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--sp-lg);
+  align-items: start;
+}
+
+.mainCol { display: flex; flex-direction: column; gap: var(--sp-lg); }
+.sideCol { display: flex; flex-direction: column; gap: var(--sp-md); position: sticky; top: 80px; }
+
+/* ─── SECTION ─────────────────────────────────────────────────────────────── */
+.section {
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-lg);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--clr-text-2);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+/* ─── REG PERIOD ─────────────────────────────────────────────────────────── */
+.regPeriod {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.regDate { display: flex; flex-direction: column; gap: 4px; }
+.regDateLabel { font-size: 11px; color: var(--clr-text-3); text-transform: uppercase; letter-spacing: 0.5px; }
+.regDateVal { font-size: 14px; color: var(--clr-text); font-weight: 500; }
+.regArrow { color: var(--clr-accent); font-size: 18px; }
+
+/* ─── VEHICLE TYPES ──────────────────────────────────────────────────────── */
+.vehicleTypes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.vehicleTypeTag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  background: rgba(255,69,0,0.08);
+  border: 1px solid rgba(255,69,0,0.2);
+  color: var(--clr-accent);
+  border-radius: var(--radius-sm);
+}
+
+/* ─── CLASS LIST ─────────────────────────────────────────────────────────── */
+.classList { display: flex; flex-direction: column; gap: 8px; }
+
+.classItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--clr-bg-3);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+}
+
+.className { font-size: 14px; color: var(--clr-text); font-weight: 500; }
+.classDesc { font-size: 12px; color: var(--clr-text-2); }
+
+.organizerName { font-size: 15px; color: var(--clr-text); font-weight: 500; }
+
+/* ─── REGISTER BOX ───────────────────────────────────────────────────────── */
+.registerBox {
+  background: var(--clr-bg-card);
+  border: 1px solid rgba(255,69,0,0.3);
+  border-radius: var(--radius-md);
+  padding: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.registerBoxHeader { display: flex; flex-direction: column; gap: 4px; }
+
+.registerBoxTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--clr-success);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.registerBoxSpots { font-size: 12px; color: var(--clr-text-2); }
+
+/* ─── REGISTER FORM ──────────────────────────────────────────────────────── */
+.registerForm {
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-lg);
+}
+
+.registerFormTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.registerFields { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+
+.noVehicles { font-size: 12px; color: var(--clr-text-2); }
+.noVehicles a { color: var(--clr-accent); }
+
+.registerFormActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ─── LOGIN PROMPT ───────────────────────────────────────────────────────── */
+.loginPrompt {
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.loginPrompt p { font-size: 13px; color: var(--clr-text-2); }
+
+@media (max-width: 900px) {
+  .body { grid-template-columns: 1fr; }
+  .sideCol { position: static; }
+  .eventTitle { font-size: 26px; }
+}
+
+/* ─── LIVE TIMER ──────────────────────────────────────────────────────────── */
+.timerBlock {
+  background: var(--clr-bg-card);
+  border: 2px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.timerTopBar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--clr-accent);
+  transition: background 0.3s;
+}
+
+.timerWarning { border-color: rgba(255,170,0,0.5); }
+.timerWarning .timerTopBar { background: var(--clr-warning); }
+.timerDanger { border-color: rgba(255,51,51,0.6); box-shadow: 0 0 40px rgba(255,51,51,0.1); }
+.timerDanger .timerTopBar { background: var(--clr-danger); }
+.timerFinished { border-color: rgba(136,136,136,0.3); }
+.timerFinished .timerTopBar { background: #555; }
+
+.timerStatus {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clr-text-3);
+  padding: 4px 14px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+}
+
+.timerDisplay {
+  font-family: var(--font-display);
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1;
+  letter-spacing: -4px;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s;
+}
+
+.timerWarning .timerDisplay { color: var(--clr-warning); }
+.timerDanger .timerDisplay { color: var(--clr-danger); animation: timerPulse 1s ease-in-out infinite; }
+.timerFinished .timerDisplay { color: #555; }
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.timerProgress {
+  width: 100%;
+  height: 4px;
+  background: var(--clr-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.timerFill {
+  height: 100%;
+  background: var(--clr-accent);
+  border-radius: 2px;
+  transition: width 0.2s linear, background 0.3s;
+}
+.fillWarning { background: var(--clr-warning); }
+.fillDanger { background: var(--clr-danger); }
+
+.timerMeta {
+  font-size: 12px;
+  color: var(--clr-text-3);
+}
+
+.timerControls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timerPresets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.presetBtn {
+  padding: 7px 14px;
+  background: var(--clr-bg-3);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text-2);
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--t-fast);
+}
+.presetBtn:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+.presetActive { background: rgba(255,69,0,0.1) !important; border-color: var(--clr-accent) !important; color: var(--clr-accent) !important; font-weight: 600; }
+
+.customDur { display: flex; gap: 8px; }
+.customInput {
+  width: 80px;
+  background: var(--clr-bg-3);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 7px 10px;
+  outline: none;
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+.customInput:focus { border-color: var(--clr-accent); }
+.customInput::placeholder { color: var(--clr-text-3); }
+
+.btnStart {
+  width: 100%;
+  padding: 16px;
+  background: var(--clr-accent);
+  border: none;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+  transition: background var(--t-fast);
+}
+.btnStart:hover { background: var(--clr-accent-dim); }
+
+.runBtns { display: flex; gap: 10px; width: 100%; }
+
+.btnPause {
+  flex: 1; padding: 13px;
+  background: rgba(255,170,0,0.1);
+  border: 1px solid rgba(255,170,0,0.4);
+  color: var(--clr-warning);
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; border-radius: var(--radius-sm);
+  transition: background var(--t-fast);
+}
+.btnPause:hover { background: rgba(255,170,0,0.2); }
+
+.btnStop {
+  flex: 1; padding: 13px;
+  background: rgba(255,51,51,0.1);
+  border: 1px solid rgba(255,51,51,0.4);
+  color: var(--clr-danger);
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; border-radius: var(--radius-sm);
+  transition: background var(--t-fast);
+}
+.btnStop:hover { background: rgba(255,51,51,0.2); }
+
+.btnReset {
+  width: 100%; padding: 13px;
+  background: var(--clr-bg-3);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text-2);
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; border-radius: var(--radius-sm);
+  transition: all var(--t-fast);
+}
+.btnReset:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+
+.timerWaiting {
+  font-size: 13px;
+  color: var(--clr-text-3);
+  text-align: center;
+}
+
+/* ─── RESULTS PROMPT ──────────────────────────────────────────────────────── */
+.resultsPrompt {
+  background: rgba(0,204,102,0.06);
+  border: 1px solid rgba(0,204,102,0.25);
+  border-radius: var(--radius-md);
+  padding: var(--sp-lg);
+}
+
+.resultsPromptContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+}
+
+.resultsPromptTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--clr-success);
+}
+
+/* ─── TIMER LINK BOX ──────────────────────────────────────────────────────── */
+.timerLinkBox {
+  background: rgba(51,153,255,0.06);
+  border: 1px solid rgba(51,153,255,0.2);
+  border-radius: var(--radius-md);
+  padding: var(--sp-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timerLinkTitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--clr-info);
+}
+
+.timerLinkDesc {
+  font-size: 12px;
+  color: var(--clr-text-2);
+  margin: 0;
+}
+
+.timerLinkRow {
+  display: flex;
+  gap: 8px;
+}
+
+.timerLinkInput {
+  flex: 1;
+  background: var(--clr-bg-3);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 12px;
+  padding: 8px 12px;
+  outline: none;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--t-fast);
+  min-width: 0;
+}
+.timerLinkInput:focus { border-color: var(--clr-info); }
+.timerLinkInput::placeholder { color: var(--clr-text-3); font-size: 11px; }
+
+.timerLinkBtn {
+  padding: 8px 14px;
+  background: rgba(51,153,255,0.1);
+  border: 1px solid rgba(51,153,255,0.3);
+  color: var(--clr-info);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: all var(--t-fast);
+}
+.timerLinkBtn:hover { background: rgba(51,153,255,0.2); }
+
+.timerLinkError {
+  font-size: 11px;
+  color: var(--clr-danger);
+  margin: 0;
+}
+
+/* ─── RESULTS LINK ────────────────────────────────────────────────────────── */
+.resultsLink { margin-top: 4px; }

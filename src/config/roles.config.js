@@ -1,0 +1,80 @@
+// User Roles
+export const ROLES = {
+  GUEST: 'GUEST',
+  PARTICIPANT: 'PARTICIPANT',
+  ORGANIZER: 'ORGANIZER',
+  ADMIN: 'ADMIN'
+}
+
+// Role-based permissions
+export const ROLE_PERMISSIONS = {
+  GUEST: [
+    'VIEW_EVENTS',
+    'VIEW_RESULTS',
+    'ACCESS_LOGIN',
+    'ACCESS_REGISTER'
+  ],
+  PARTICIPANT: [
+    'VIEW_EVENTS',
+    'VIEW_RESULTS',
+    'CREATE_VEHICLE',
+    'DELETE_VEHICLE',
+    'REGISTER_EVENT',
+    'WITHDRAW_REGISTRATION',
+    'VIEW_MY_REGISTRATIONS',
+    'VIEW_MY_EVENTS',
+    'DELETE_ACCOUNT'
+  ],
+  ORGANIZER: [
+    'VIEW_EVENTS',
+    'VIEW_RESULTS',
+    'CREATE_VEHICLE',
+    'DELETE_VEHICLE',
+    'REGISTER_EVENT',
+    'WITHDRAW_REGISTRATION',
+    'VIEW_MY_REGISTRATIONS',
+    'VIEW_MY_EVENTS',
+    'DELETE_ACCOUNT',
+    'CREATE_EVENT',
+    'EDIT_EVENT',
+    'DELETE_EVENT',
+    'MANAGE_EVENT_REGISTRATIONS',
+    'ENTER_RESULTS',
+    'PUBLISH_RESULTS'
+  ],
+  ADMIN: ['*']
+}
+
+// Event statuses
+export const EVENT_STATUS = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  REGISTRATION_OPEN: 'REGISTRATION_OPEN',
+  REGISTRATION_CLOSED: 'REGISTRATION_CLOSED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+}
+
+// Registration statuses
+export const REGISTRATION_STATUS = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  WITHDRAWN: 'WITHDRAWN',
+  FINISHED: 'FINISHED'
+}
+
+// Vehicle types
+export const VEHICLE_TYPES = {
+  0: 'Auto',
+  1: 'Motocikl',
+  2: 'ATV',
+  3: 'Quad',
+  4: 'Truck',
+  5: 'SUV',
+  6: 'Dragster',
+  7: 'Ostalo'
+}
+
+export const VEHICLE_TYPE_KEYS = Object.keys(VEHICLE_TYPES)

@@ -1,0 +1,291 @@
+/* ─── LAYOUT ──────────────────────────────────────────────────────────────── */
+.root {
+  display: flex;
+  min-height: 100vh;
+  background: var(--clr-bg);
+}
+
+/* Left decorative panel */
+.panel {
+  flex: 1;
+  background: var(--clr-bg);
+  border-right: 1px solid var(--clr-border);
+  padding: 60px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle grid pattern */
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 69, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 69, 0, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+/* Diagonal accent stripe */
+.panel::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 48%;
+  width: 1px;
+  height: 130%;
+  background: var(--clr-accent);
+  opacity: 0.08;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* ─── LOGO ────────────────────────────────────────────────────────────────── */
+.logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--clr-accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.logoMark {
+  width: 28px;
+  height: 28px;
+  background: var(--clr-accent);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+  flex-shrink: 0;
+}
+
+/* ─── HERO TEXT ───────────────────────────────────────────────────────────── */
+.heroText {
+  position: relative;
+  z-index: 1;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 69, 0, 0.1);
+  border: 1px solid rgba(255, 69, 0, 0.25);
+  color: var(--clr-accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  margin-bottom: 18px;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.0;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+
+.heroAccent { color: var(--clr-accent); }
+
+.heroSub {
+  font-size: 14px;
+  color: var(--clr-text-2);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+/* ─── STATS ──────────────────────────────────────────────────────────────── */
+.stats {
+  display: flex;
+  gap: 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.stat {
+  border-left: 2px solid var(--clr-accent);
+  padding-left: 14px;
+}
+
+.statNum {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--clr-text);
+}
+
+.statLabel {
+  font-size: 11px;
+  color: var(--clr-text-3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ─── PERKS ──────────────────────────────────────────────────────────────── */
+.perks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--clr-text-2);
+}
+
+.perkDot {
+  width: 6px;
+  height: 6px;
+  background: var(--clr-accent);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  flex-shrink: 0;
+}
+
+/* ─── FORM PANEL ─────────────────────────────────────────────────────────── */
+.formPanel {
+  width: 420px;
+  background: var(--clr-bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-xl) var(--sp-xl);
+}
+
+.formContent {
+  width: 100%;
+  max-width: 360px;
+}
+
+.formTitle {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--clr-text);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.formSub {
+  font-size: 13px;
+  color: var(--clr-text-2);
+  margin-bottom: 28px;
+}
+
+/* ─── FORM ELEMENTS ──────────────────────────────────────────────────────── */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-lg);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.row > * { flex: 1; }
+
+.submitBtn {
+  /* extra clip-path override handled in global button styles */
+  margin-bottom: var(--sp-lg);
+}
+
+/* ─── PASSWORD STRENGTH ──────────────────────────────────────────────────── */
+.strengthWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.strengthBars {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.strengthBar {
+  flex: 1;
+  height: 2px;
+  background: var(--clr-border-2);
+  border-radius: 1px;
+  transition: background var(--t-normal);
+}
+
+.strengthLabel {
+  font-size: 11px;
+  min-width: 36px;
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── DIVIDER ────────────────────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--sp-md);
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--clr-border);
+}
+
+.dividerText {
+  font-size: 11px;
+  color: var(--clr-text-3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ─── SWITCH LINK ────────────────────────────────────────────────────────── */
+.switchText {
+  text-align: center;
+  font-size: 13px;
+  color: var(--clr-text-2);
+}
+
+.switchText a {
+  color: var(--clr-accent);
+  font-weight: 500;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .root { flex-direction: column; }
+  .panel { display: none; }
+  .formPanel { width: 100%; min-height: 100vh; }
+}
+
+/* ─── HOME LINK ──────────────────────────────────────────────────────────── */
+.homeLink {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--clr-text-2);
+  text-decoration: none;
+  margin-bottom: var(--sp-lg);
+  transition: color var(--t-fast);
+}
+.homeLink:hover { color: var(--clr-accent); opacity: 1; }

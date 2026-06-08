@@ -1,0 +1,66 @@
+.root { display: flex; flex-direction: column; gap: var(--sp-lg); max-width: 800px; }
+
+.pageHeader { display: flex; flex-direction: column; gap: 4px; }
+.pageTitle { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--clr-text); letter-spacing: -0.5px; }
+.pageSubtitle { font-size: 13px; color: var(--clr-text-2); }
+
+.grid { display: flex; flex-direction: column; gap: var(--sp-md); }
+
+.profileCard {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--sp-lg);
+  display: flex; align-items: center; gap: var(--sp-lg);
+}
+
+.avatarLarge {
+  width: 72px; height: 72px; flex-shrink: 0;
+  background: rgba(255,69,0,0.15); border: 2px solid rgba(255,69,0,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 24px; font-weight: 700;
+  color: var(--clr-accent); text-transform: uppercase; border-radius: var(--radius-sm);
+}
+
+.profileInfo { display: flex; flex-direction: column; gap: 6px; }
+.profileName { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--clr-text); }
+.profileEmail { font-size: 14px; color: var(--clr-text-2); }
+.profileRole {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; padding: 3px 10px; width: fit-content;
+  background: rgba(255,69,0,0.1); color: var(--clr-accent);
+  border: 1px solid rgba(255,69,0,0.3);
+}
+
+.infoCard {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--sp-lg);
+}
+
+.cardTitle {
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  color: var(--clr-text-2); letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--clr-border);
+}
+
+.infoGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.infoItem { display: flex; flex-direction: column; gap: 4px; }
+.infoLabel { font-size: 11px; color: var(--clr-text-3); text-transform: uppercase; letter-spacing: 1px; }
+.infoValue { font-size: 15px; color: var(--clr-text); font-weight: 500; }
+
+.dangerCard {
+  background: rgba(255,51,51,0.05); border: 1px solid rgba(255,51,51,0.2);
+  border-radius: var(--radius-md); padding: var(--sp-lg);
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.dangerTitle {
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  color: var(--clr-danger); letter-spacing: 1.5px; text-transform: uppercase;
+}
+
+.dangerDesc { font-size: 13px; color: var(--clr-text-2); line-height: 1.6; }
+
+@media (max-width: 600px) {
+  .profileCard { flex-direction: column; align-items: flex-start; }
+  .infoGrid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,39 @@
+.root { display: flex; flex-direction: column; gap: var(--sp-lg); }
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-md); flex-wrap: wrap; }
+.pageTitle { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--clr-text); letter-spacing: -0.5px; }
+.pageSubtitle { font-size: 13px; color: var(--clr-text-2); margin-top: 4px; }
+
+.list { display: flex; flex-direction: column; gap: 8px; }
+
+.eventCard {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--sp-md);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-md); flex-wrap: wrap;
+  transition: border-color var(--t-fast);
+}
+.eventCard:hover { border-color: var(--clr-border-2); }
+
+.eventCardMain { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.eventCardTop { display: flex; align-items: center; gap: 10px; }
+.eventType { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--clr-accent); }
+.eventName { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--clr-text); text-decoration: none; }
+.eventName:hover { color: var(--clr-accent); }
+.eventMeta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--clr-text-2); flex-wrap: wrap; }
+.dot { color: var(--clr-text-3); }
+
+.eventCardActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+
+.statusSelect {
+  background: var(--clr-bg-3); border: 1px solid var(--clr-border);
+  color: var(--clr-text-2); font-family: var(--font-body); font-size: 12px;
+  padding: 8px 12px; outline: none; cursor: pointer; border-radius: var(--radius-sm);
+  appearance: none; transition: border-color var(--t-fast);
+}
+.statusSelect:focus { border-color: var(--clr-accent); }
+
+@media (max-width: 700px) {
+  .eventCard { flex-direction: column; align-items: flex-start; }
+  .eventCardActions { width: 100%; }
+  .statusSelect { width: 100%; }
+}

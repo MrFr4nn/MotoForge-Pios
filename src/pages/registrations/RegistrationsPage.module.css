@@ -1,0 +1,59 @@
+.root { display: flex; flex-direction: column; gap: var(--sp-lg); }
+
+.backLink { font-size: 13px; color: var(--clr-text-2); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.backLink:hover { color: var(--clr-accent); opacity: 1; }
+
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-md); flex-wrap: wrap; }
+.pageTitle { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--clr-text); letter-spacing: -0.5px; }
+.pageSubtitle { font-size: 13px; color: var(--clr-text-2); margin-top: 4px; }
+
+.countRow { display: flex; gap: 12px; flex-wrap: wrap; }
+.countCard {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: 12px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 80px;
+}
+.countNum { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--clr-text); line-height: 1; }
+
+.list { display: flex; flex-direction: column; gap: 8px; }
+
+.regCard {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--sp-md);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-md); flex-wrap: wrap;
+  transition: border-color var(--t-fast);
+}
+.regCard:hover { border-color: var(--clr-border-2); }
+
+.regCardLeft { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+
+.regCardTop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.waitingBadge {
+  font-size: 10px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; padding: 3px 10px;
+  background: rgba(51,153,255,0.1); color: var(--clr-info);
+  border: 1px solid rgba(51,153,255,0.3);
+}
+
+.startNum {
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  color: var(--clr-accent);
+}
+
+.regEventName {
+  font-family: var(--font-display); font-size: 16px; font-weight: 700;
+  color: var(--clr-text); text-decoration: none;
+}
+a.regEventName:hover { color: var(--clr-accent); }
+
+.regMeta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.regMetaItem { font-size: 13px; color: var(--clr-text-2); }
+.regMetaLabel { color: var(--clr-text-3); }
+.regMetaDot { color: var(--clr-text-3); }
+
+.regDate { font-size: 12px; color: var(--clr-text-3); }
+
+.regCardRight { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.statusActions { display: flex; gap: 8px; }

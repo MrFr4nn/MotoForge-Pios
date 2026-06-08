@@ -1,0 +1,6 @@
+.root { display: flex; flex-direction: column; gap: var(--sp-lg); max-width: 800px; }
+.backLink { font-size: 13px; color: var(--clr-text-2); text-decoration: none; }
+.backLink:hover { color: var(--clr-accent); opacity: 1; }
+.pageHeader { display: flex; flex-direction: column; gap: 4px; }
+.pageTitle { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--clr-text); letter-spacing: -0.5px; }
+.pageSubtitle { font-size: 13px; color: var(--clr-text-2); }

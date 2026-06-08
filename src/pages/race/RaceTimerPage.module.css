@@ -1,0 +1,255 @@
+.root {
+  display: flex; flex-direction: column; gap: var(--sp-lg);
+  max-width: 700px; margin: 0 auto;
+}
+
+.loading { color: var(--clr-text-2); padding: var(--sp-xl); text-align: center; }
+
+.backLink { font-size: 13px; color: var(--clr-text-2); text-decoration: none; }
+.backLink:hover { color: var(--clr-accent); opacity: 1; }
+
+.eventInfo {
+  display: flex; flex-direction: column; gap: 4px;
+  padding-bottom: var(--sp-md); border-bottom: 1px solid var(--clr-border);
+}
+.eventName { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--clr-text); }
+.eventMeta { font-size: 13px; color: var(--clr-text-2); }
+
+/* ─── GUEST BOX ───────────────────────────────────────────────────────────── */
+.guestBox {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--sp-2xl);
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--sp-md); text-align: center;
+}
+
+.guestIcon { font-size: 48px; color: var(--clr-accent); opacity: 0.5; }
+.guestTitle { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--clr-text); }
+.guestDesc { font-size: 14px; color: var(--clr-text-2); max-width: 400px; line-height: 1.6; }
+
+.guestInput { display: flex; gap: 10px; width: 100%; max-width: 500px; }
+
+.linkInput {
+  flex: 1; background: var(--clr-bg-3); border: 1px solid var(--clr-border);
+  color: var(--clr-text); font-family: var(--font-body); font-size: 13px;
+  padding: 10px 14px; outline: none; border-radius: var(--radius-sm);
+  transition: border-color var(--t-fast);
+}
+.linkInput:focus { border-color: var(--clr-accent); }
+.linkInput::placeholder { color: var(--clr-text-3); font-size: 12px; }
+
+.linkBtn {
+  padding: 10px 20px; background: var(--clr-accent); border: none;
+  color: #fff; font-family: var(--font-display); font-size: 13px;
+  font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; border-radius: var(--radius-sm);
+  transition: background var(--t-fast); white-space: nowrap;
+}
+.linkBtn:hover { background: var(--clr-accent-dim); }
+
+.guestError { font-size: 12px; color: var(--clr-danger); }
+
+/* ─── TIMER CARD ──────────────────────────────────────────────────────────── */
+.timerCard {
+  background: var(--clr-bg-card); border: 2px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--sp-xl);
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  position: relative; overflow: hidden;
+}
+
+.timerCard::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--clr-border); transition: background 0.3s;
+}
+
+.timerCard.warning { border-color: rgba(255,170,0,0.5); }
+.timerCard.warning::before { background: var(--clr-warning); }
+.timerCard.danger { border-color: rgba(255,51,51,0.6); box-shadow: 0 0 30px rgba(255,51,51,0.1); }
+.timerCard.danger::before { background: var(--clr-danger); }
+.timerCard.finished { border-color: rgba(136,136,136,0.4); }
+.timerCard.finished::before { background: #555; }
+
+.timerLabel {
+  font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--clr-text-3); padding: 4px 14px;
+  border: 1px solid var(--clr-border); border-radius: var(--radius-sm);
+}
+
+.timerDisplay { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.timerMain {
+  font-family: var(--font-display); font-size: 96px; font-weight: 700;
+  color: var(--clr-text); line-height: 1; letter-spacing: -4px;
+  font-variant-numeric: tabular-nums; transition: color 0.3s;
+}
+
+.warning .timerMain { color: var(--clr-warning); }
+.danger .timerMain { color: var(--clr-danger); animation: pulse 1s ease-in-out infinite; }
+.finished .timerMain { color: #666; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.timerSub { font-size: 12px; color: var(--clr-text-3); text-transform: uppercase; letter-spacing: 2px; }
+
+.progressBar {
+  width: 100%; height: 4px; background: var(--clr-border);
+  border-radius: 2px; overflow: hidden;
+}
+
+.progressFill {
+  height: 100%; background: var(--clr-accent);
+  border-radius: 2px; transition: width 0.1s linear, background 0.3s;
+}
+.progressWarning { background: var(--clr-warning); }
+.progressDanger { background: var(--clr-danger); }
+
+.elapsed { font-size: 13px; color: var(--clr-text-3); }
+
+.finishedMsg {
+  font-size: 13px; color: var(--clr-success);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ─── CONTROLS ────────────────────────────────────────────────────────────── */
+.controls {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--sp-lg);
+  display: flex; flex-direction: column; gap: var(--sp-lg);
+}
+
+.durationSection { display: flex; flex-direction: column; gap: 12px; }
+.durationLabel { font-size: 11px; font-weight: 600; color: var(--clr-text-3); text-transform: uppercase; letter-spacing: 1px; }
+
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.presetBtn {
+  padding: 8px 16px; background: var(--clr-bg-3); border: 1px solid var(--clr-border);
+  color: var(--clr-text-2); font-size: 13px; cursor: pointer;
+  border-radius: var(--radius-sm); transition: all var(--t-fast);
+}
+.presetBtn:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+.presetActive { background: rgba(255,69,0,0.1) !important; border-color: var(--clr-accent) !important; color: var(--clr-accent) !important; font-weight: 600; }
+
+.customDuration { display: flex; gap: 8px; }
+.customInput {
+  flex: 1; background: var(--clr-bg-3); border: 1px solid var(--clr-border);
+  color: var(--clr-text); font-family: var(--font-body); font-size: 14px;
+  padding: 9px 14px; outline: none; border-radius: var(--radius-sm);
+  transition: border-color var(--t-fast);
+}
+.customInput:focus { border-color: var(--clr-accent); }
+.customInput::placeholder { color: var(--clr-text-3); }
+.customBtn {
+  padding: 9px 18px; background: var(--clr-bg-3); border: 1px solid var(--clr-border);
+  color: var(--clr-text-2); font-size: 13px; cursor: pointer; border-radius: var(--radius-sm);
+  transition: all var(--t-fast);
+}
+.customBtn:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+
+/* ─── BUTTONS ─────────────────────────────────────────────────────────────── */
+.btnStart {
+  width: 100%; padding: 18px; background: var(--clr-accent); border: none;
+  color: #fff; font-family: var(--font-display); font-size: 18px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+  transition: background var(--t-fast), transform 0.1s;
+}
+.btnStart:hover { background: var(--clr-accent-dim); }
+.btnStart:active { transform: scale(0.98); }
+
+.runningControls { display: flex; gap: 10px; }
+
+.btnLap {
+  flex: 1; padding: 14px; background: transparent;
+  border: 1px solid var(--clr-border-2); color: var(--clr-text-2);
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  border-radius: var(--radius-sm); transition: all var(--t-fast);
+}
+.btnLap:hover { border-color: var(--clr-info); color: var(--clr-info); }
+
+.btnPause {
+  flex: 1; padding: 14px; background: rgba(255,170,0,0.1);
+  border: 1px solid rgba(255,170,0,0.4); color: var(--clr-warning);
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  border-radius: var(--radius-sm); transition: all var(--t-fast);
+}
+.btnPause:hover { background: rgba(255,170,0,0.2); }
+
+.btnStop {
+  flex: 1; padding: 14px; background: rgba(255,51,51,0.1);
+  border: 1px solid rgba(255,51,51,0.4); color: var(--clr-danger);
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  border-radius: var(--radius-sm); transition: all var(--t-fast);
+}
+.btnStop:hover { background: rgba(255,51,51,0.2); }
+
+.btnReset {
+  flex: 1; padding: 14px; background: var(--clr-bg-3);
+  border: 1px solid var(--clr-border); color: var(--clr-text-2);
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  border-radius: var(--radius-sm); transition: all var(--t-fast);
+}
+.btnReset:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+
+.btnResults {
+  flex: 1; padding: 14px; background: rgba(0,204,102,0.1);
+  border: 1px solid rgba(0,204,102,0.4); color: var(--clr-success);
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  border-radius: var(--radius-sm); transition: all var(--t-fast);
+}
+.btnResults:hover { background: rgba(0,204,102,0.2); }
+
+/* ─── SHARE BOX ───────────────────────────────────────────────────────────── */
+.shareBox {
+  background: rgba(51,153,255,0.06); border: 1px solid rgba(51,153,255,0.2);
+  border-radius: var(--radius-md); padding: var(--sp-md);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.shareLabel { font-size: 11px; font-weight: 600; color: var(--clr-info); text-transform: uppercase; letter-spacing: 1px; }
+.shareUrl { font-size: 11px; color: var(--clr-text-3); word-break: break-all; font-family: monospace; background: var(--clr-bg-3); padding: 8px 12px; border-radius: var(--radius-sm); }
+.shareBtn {
+  align-self: flex-start; padding: 7px 16px; background: rgba(51,153,255,0.1);
+  border: 1px solid rgba(51,153,255,0.3); color: var(--clr-info);
+  font-size: 12px; font-weight: 600; cursor: pointer; border-radius: var(--radius-sm);
+  transition: all var(--t-fast);
+}
+.shareBtn:hover { background: rgba(51,153,255,0.2); }
+
+/* ─── LAPS ────────────────────────────────────────────────────────────────── */
+.lapsSection {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--sp-lg);
+}
+.lapsTitle { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--clr-text); margin-bottom: 12px; }
+.lapsList { display: flex; flex-direction: column; gap: 6px; }
+.lapRow {
+  display: flex; align-items: center; gap: 16px; padding: 8px 12px;
+  background: var(--clr-bg-3); border-radius: var(--radius-sm);
+}
+.lapNum { font-size: 13px; font-weight: 600; color: var(--clr-text); width: 80px; }
+.lapElapsed { font-family: var(--font-display); font-size: 14px; color: var(--clr-accent); flex: 1; }
+.lapTime { font-size: 12px; color: var(--clr-text-3); }
+
+/* ─── VIEWER INFO ─────────────────────────────────────────────────────────── */
+.viewerInfo {
+  text-align: center; padding: var(--sp-xl);
+  display: flex; flex-direction: column; align-items: center; gap: var(--sp-sm);
+  border: 1px dashed var(--clr-border); border-radius: var(--radius-md);
+}
+.viewerIcon { font-size: 36px; color: var(--clr-accent); opacity: 0.3; }
+.viewerInfo p { font-size: 14px; color: var(--clr-text-3); }
+
+@media (max-width: 600px) {
+  .timerMain { font-size: 64px; letter-spacing: -2px; }
+  .runningControls { flex-wrap: wrap; }
+  .guestInput { flex-direction: column; }
+}

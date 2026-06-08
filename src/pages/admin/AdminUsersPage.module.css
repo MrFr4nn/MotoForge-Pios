@@ -1,0 +1,72 @@
+.root { display: flex; flex-direction: column; gap: var(--sp-lg); }
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-md); }
+.pageTitle { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--clr-text); letter-spacing: -0.5px; }
+.pageSubtitle { font-size: 13px; color: var(--clr-text-2); margin-top: 4px; }
+
+.searchInput {
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  color: var(--clr-text); font-family: var(--font-body); font-size: 14px;
+  padding: 10px 16px; outline: none; border-radius: var(--radius-sm);
+  transition: border-color var(--t-fast); width: 100%; max-width: 400px;
+}
+.searchInput:focus { border-color: var(--clr-accent); }
+.searchInput::placeholder { color: var(--clr-text-3); }
+
+.table { display: flex; flex-direction: column; border: 1px solid var(--clr-border); border-radius: var(--radius-md); overflow: hidden; }
+
+.tableHeader {
+  display: grid; grid-template-columns: 1.5fr 2fr 1fr 1.2fr 1fr;
+  gap: 16px; padding: 12px 20px;
+  background: var(--clr-bg-3); border-bottom: 1px solid var(--clr-border);
+  font-size: 11px; font-weight: 600; color: var(--clr-text-3);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+.tableRow {
+  display: grid; grid-template-columns: 1.5fr 2fr 1fr 1.2fr 1fr;
+  gap: 16px; padding: 14px 20px; align-items: center;
+  border-bottom: 1px solid var(--clr-border); background: var(--clr-bg-card);
+  transition: background var(--t-fast);
+}
+.tableRow:last-child { border-bottom: none; }
+.tableRow:hover { background: var(--clr-bg-3); }
+
+.userName { font-size: 14px; font-weight: 500; color: var(--clr-text); }
+.userEmail { font-size: 13px; color: var(--clr-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.userDate { font-size: 12px; color: var(--clr-text-3); }
+
+.userRole {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; padding: 3px 10px; border: 1px solid;
+  display: inline-block; width: fit-content;
+}
+.roleAdmin { background: rgba(255,51,51,0.1); color: #ff6666; border-color: rgba(255,51,51,0.3); }
+.roleOrganizer { background: rgba(255,69,0,0.1); color: var(--clr-accent); border-color: rgba(255,69,0,0.3); }
+.roleParticipant { background: rgba(51,153,255,0.1); color: var(--clr-info); border-color: rgba(51,153,255,0.3); }
+
+.rowActions { display: flex; gap: 6px; }
+
+.roleDialog {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.roleDialogBox {
+  background: var(--clr-bg-2); border: 1px solid var(--clr-border-2);
+  border-radius: var(--radius-md); padding: var(--sp-xl); max-width: 360px; width: 90%;
+}
+.roleDialogTitle { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--clr-text); margin-bottom: 4px; }
+.roleDialogSub { font-size: 13px; color: var(--clr-text-2); margin-bottom: var(--sp-lg); }
+.roleOptions { display: flex; gap: 8px; margin-bottom: var(--sp-lg); }
+.roleOption {
+  flex: 1; padding: 10px; background: var(--clr-bg-card); border: 1px solid var(--clr-border);
+  color: var(--clr-text-2); font-size: 13px; cursor: pointer; border-radius: var(--radius-sm);
+  transition: all var(--t-fast);
+}
+.roleOption:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+.roleOptionActive { border-color: var(--clr-accent) !important; color: var(--clr-accent) !important; background: rgba(255,69,0,0.08) !important; }
+.roleDialogActions { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (max-width: 900px) {
+  .tableHeader { display: none; }
+  .tableRow { grid-template-columns: 1fr; gap: 6px; }
+}
